@@ -1,6 +1,6 @@
 # Films already made
 
-Do not repeat these clips. Films marked "deep style" are in `examples/deep/`; the others have the older daylight look, except the four marked "cartoon look" (`archive/cartoon/`). Words marked unsure were settled by recognition and sense, not by a person's ear.
+Do not repeat these clips. Films marked "deep style" are in `examples/deep/`; the others are in the daylight style, except the four marked "cartoon look" (`archive/cartoon/`). Words marked unsure were settled by recognition and sense, not by a person's ear.
 
 | Film | Source | Hook | Texts checked (mostly through search results) | Unsure or to know |
 |---|---|---|---|---|

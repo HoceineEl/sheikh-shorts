@@ -19,7 +19,7 @@ export async function overlay(film) {
   return { el: root, draw(v) { const t = v + film.from;
     const ho = 1 - ramp(v, film.hookTo - 0.25, 0.25); hook.style.opacity = ho; hook.style.transform = `translateY(${(1 - out(ramp(v + 0.25, 0, 0.6))) * 50}px)`;
     const n = lines.findLastIndex((w) => t >= w[0][1] - 0.05), w = lines[n], stop = n < 0 ? 0 : Math.min((lines[n + 1]?.[0][1] ?? 1e9) - 0.05, (film.hold?.[n] ?? w.at(-1)[1] + 1.5));
-    const html = n >= 0 && t < stop ? w.map(([q, at]) => `<span style="color:${t >= at - 0.03 ? '#ffce54' : '#fff'}">${q}</span>`).join(' ') : '';
+    const html = n >= 0 && t < stop ? w.map(([q, at]) => `<span style="color:${t >= at - 0.03 ? film.capOn ?? '#ffce54' : film.capOff ?? '#fff'}">${q}</span>`).join(' ') : '';
     if (cap.dataset.h !== html) cap.innerHTML = cap.dataset.h = html; if (html) { const p = out(ramp(t, w[0][1] - 0.05, 0.3)); cap.style.opacity = p; cap.style.transform = `translateY(${(1 - p) * 26}px)`; }
     const e = ramp(t, film.endAt, 0.5); end.style.opacity = e; end.style.display = e > 0 ? '' : 'none'; } };
 }

@@ -42,6 +42,8 @@ Plan it that way from the first line of the shot list: from behind against the f
 
 ## What makes it look real
 
+(For deep and day. The hand-made styles have their own rules in `styles.md`.)
+
 - **Surfaces over shapes:** chipped stone, worn wood, creased cloth, rust, a living flame.
 - **Ground is never bare:** stones, cracks, tracks or leaves near the camera.
 - Nothing perfectly straight, new or evenly spaced. Real sizes only.

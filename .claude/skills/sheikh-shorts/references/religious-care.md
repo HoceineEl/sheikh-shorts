@@ -9,7 +9,8 @@ Mark these seconds on the transcript before planning a single shot. Half the lat
 | The narrator: «عن أبي هريرة…» | Land, sky, water, a road, a lamp |
 | «قال رسول الله ﷺ», «النبي ﷺ» | The same |
 | Companions speak or are addressed: «قالوا», «قلنا», «قلت», «أتدرون», «أرأيتم», words to Ibn Umar | The thing itself: mud dissolving in the river, never hands being washed |
-| Any act of the Prophet ﷺ: «وشبّك بين أصابعه», «أخذ بمنكبي», «خطّ لنا خطًّا» | Its meaning in objects: interlocked stones |
+| Any act of the Prophet ﷺ: «وشبّك بين أصابعه», «أخذ بمنكبي», «خطّ لنا خطًّا» | Its meaning in objects at rest: interlocked stones. No object may act the deed out, such as a staff coming to rest on a bundle for the hand on the shoulder: when in doubt, evening land and far birds |
+| «الشيطان», «إبليس», what he does or tries | The thing that guards, or the person's own act. Nothing stands for him: no shadow, smoke, dark wave or creeping black |
 | Words he ﷺ said about himself, **including when the end card repeats them** | An empty scene |
 | An early or later scholar named in a story (ابن القيم, السعدي) | The scene without him, not even his hand |
 | Words about Allah: «سبحانه», «جل وعلا», «لا إله إلا أنت» | Sea, sky or land with the sun and every bright glow out of frame |

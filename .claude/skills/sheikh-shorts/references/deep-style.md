@@ -1,6 +1,6 @@
 # The deep style
 
-The look of every film here. It was learned by studying Rachid Jadir's «الغمرة»: take the method, never his shots, footage or designs.
+The default look. Sections 1 to 3 (the world, the constants, the arc) hold for every style; 4 to 7 are deep only. The other styles: `styles.md`. It was learned by studying Rachid Jadir's «الغمرة»: take the method, never his shots, footage or designs.
 
 ## 1. The world
 

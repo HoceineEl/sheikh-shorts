@@ -97,8 +97,8 @@ export async function person(g, opt = {}) {
     for (let i = 0; i < 11; i++) { const b = loft(hd, 110, 16, hm), r0 = 0.089 - 0.0032 * Math.abs(i - 3), tilt = 0.36 * Math.sin(i * 2.1 + S), y0 = 0.16 + i * 0.0068; b.shape((u, v) => { const a = u * TAU, c = v * TAU, th = 0.0125 + 0.004 * Math.sin(a * 2 + i), hh = 0.015 + 0.003 * Math.sin(a * 3 + i * 2), r = r0 + 0.012 + Math.cos(c) * th + 0.0018 * Math.sin(c * 5 + a * 4) + 0.001 * Math.sin(a * 23 + i); return [Math.cos(a) * r, y0 + Math.sin(c) * hh + tilt * 0.06 * Math.sin(a + i) + 0.012 * Math.sin(a), Math.sin(a) * r * 1.2 + 0.002, u * 0.8, v * 0.09]; }); }
   } else {
     const kufi = loft(hd, 22, 84, headColor ? hm : await fabric('#ece6d8', 'waffle_pique_cotton', 9, 0.3));
-    kufi.shape((u, v) => { const a = v * TAU, y = u < 0.62 ? mix(0, 0.058, u / 0.62) : 0.058 + 0.022 * Math.sin(((u - 0.62) / 0.38) * 1.57), r = u < 0.62 ? mix(0.0875, 0.083, u / 0.62) : 0.083 * Math.max(0, Math.cos(((u - 0.62) / 0.38) * Math.PI * 0.5)) ** 0.7, w = 0.0008 * Math.sin(a * 40); return [Math.cos(a) * (r + w) * 0.97, 0.178 + y + 0.007 * Math.sin(a), Math.sin(a) * (r + w) * 1.2 - 0.006, v * 0.55, u * 0.12]; });
-    const top = add(hd, new THREE.SphereGeometry(0.012, 20, 10), kufi.material, 0, 0.2555, -0.006); top.scale.set(1, 0.12, 1.2);
+    kufi.shape((u, v) => { const a = v * TAU, y = u < 0.62 ? mix(0, 0.058, u / 0.62) : 0.058 + 0.022 * Math.sin(((u - 0.62) / 0.38) * 1.57), r = u < 0.62 ? mix(0.0875, 0.083, u / 0.62) : 0.083 * Math.max(0, Math.cos(((u - 0.62) / 0.38) * Math.PI * 0.5)) ** 0.7, w = 0.0008 * Math.sin(a * 40); return [Math.cos(a) * (r + w) * 0.97, 0.178 + y + 0.08 * r * Math.sin(a), Math.sin(a) * (r + w) * 1.2 - 0.006, v * 0.55, u * 0.12]; });
+    const top = add(hd, new THREE.SphereGeometry(0.012, 20, 10), kufi.material, 0, 0.2572, -0.006); top.scale.set(1, 0.12, 1.2);
   }
 
   const Mx = new THREE.Matrix4(), c1 = V3();

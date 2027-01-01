@@ -2,7 +2,9 @@
 
 A Claude Code skill that turns a Muslim scholar's real recording into a cinematic 3D vertical video, with word-by-word Arabic captions.
 
-Every film has one look: night, cold teal light, a single gold light, and the scholar's key word built as a real place. The nine films in `examples/deep/` show it.
+The default look is the deep style: night, cold teal light, a single gold light, and the scholar's key word built as a real place. Six more can be asked for: daylight, silhouette, paper, miniature, ink and sand.
+
+![The seven styles side by side: deep, daylight, silhouette, paper, miniature, ink, sand](.claude/skills/sheikh-shorts/examples/styles.jpg)
 
 **It is for Islamic videos only**: lessons, reminders and hadith parables. It is written to decline anything else.
 

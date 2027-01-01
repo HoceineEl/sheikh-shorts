@@ -1,11 +1,11 @@
 # Four films or more
 
-1. **Settle the worlds first.** The look is fixed; write the one-line world of every film yourself and check that no two are alike. Finish and send one film before starting the rest.
+1. **Settle the worlds first.** Write the style and one-line world of every film yourself and check that no two worlds are alike. Deep unless the user wants variety; then at most three styles in a batch. Finish and send one film before starting the rest.
 2. **Choose, fetch, cut and transcribe everything before launching.** One transcriber for all: `bin/py tools/transcribe.py --serve` in the background; `tools/transcribe.py <id>` then only waits for it. Stop it when the last transcript exists.
 3. **Mark the forbidden seconds yourself** and put them in each brief. "Companions speaking inside a hadith" is the rule agents miss most.
 4. **Brief each agent** with: the project path, `GUIDE.md`, its own film ids with one line on each, its own `engine/x/<name>.js`, and this:
    - write only your films and your prop file;
-   - read `deep-style.md`, `mistakes.md` and two films in `examples/deep/` first, and `props.md` before building a prop;
+   - read `deep-style.md`, the style's section in `styles.md`, `mistakes.md` and two example films first, and `props.md` before building a prop;
    - look through `tools/sheet.sh` only, with a 600000 ms timeout, and write the next film while it waits;
    - mark a finished film with `touch out/ready/<id>`; never render, transcribe, publish or commit;
    - report per film: source, seconds, hook, reference and the page checked, words to hear, weakest shot, and every edit made after its last still.

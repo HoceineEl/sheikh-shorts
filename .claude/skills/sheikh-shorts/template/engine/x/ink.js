@@ -1,0 +1,22 @@
+import * as R from '../real.js';
+import { THREE, mix, ramp, clamp } from '../base.js';
+import { hs, glide, ease, S, near } from './look.js';
+
+/* ink on parchment: any 3D scene drawn with pen lines and hatching, like a plate in an old book. Only warm saturated things keep a colour, as gold leaf */
+export { hs, glide, ease, S, near };
+export const css = (hook = 90, end = 84) => `.shade{background:none}.cap{top:1440px;font-size:60px;font-weight:900;line-height:1.5;text-shadow:0 0 10px #ecdcb8,0 0 18px #ecdcb8,0 0 34px #ecdcb8}.hook{font-size:${hook}px;top:220px;color:#2a1a10;text-shadow:0 0 14px #ecdcb8,0 0 34px #ecdcb8}.hook em{color:#9a5a08}.end{background:rgba(236,220,184,.8);color:#2a1a10}.end b{font-size:${end}px;color:#8a4d06}.end p{font-size:45px;color:#3c281a}`;
+const GLSL = `float ih(vec2 p){return fract(sin(dot(p,vec2(41.31,289.17)))*43758.5453);}float iv(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(ih(i),ih(i+vec2(1.,0.)),f.x),mix(ih(i+vec2(0.,1.)),ih(i+1.),f.x),f.y);}float ifb(vec2 p){return .5*iv(p)+.25*iv(p*2.1+3.)+.125*iv(p*4.3+7.)+.0625*iv(p*8.7+1.);}
+  float iz(vec2 p){float z=texture2D(d,p).r;return near*far/(far-z*(far-near));}
+  float ie(vec2 p,float r){vec2 q=px*r;float c=iz(p),a=iz(p+vec2(q.x,0.)),b=iz(p-vec2(q.x,0.)),e=iz(p+vec2(0.,q.y)),f=iz(p-vec2(0.,q.y));return smoothstep(.006,.022,(abs(a+b-2.*c)+abs(e+f-2.*c))/min(c,min(min(a,b),min(e,f))));}
+  float il(vec2 p,float a,float w,float k){float s=sin(a),c=cos(a);vec2 q=vec2(c*p.x-s*p.y,s*p.x+c*p.y);float v=abs(fract(q.y/w+.35*ifb(q*vec2(.006,.02)))-.5)*2.,br=iv(vec2(q.x*.02,floor(q.y/w)*7.3));return smoothstep(1.-k*(.75+.5*br),1.-k*(.75+.5*br)-.34,1.-v);}
+  vec3 look(vec3 c,vec2 u){vec2 P=u*vec2(1080.,1920.),w=(vec2(ifb(P*.02),ifb(P*.02+9.))-.47)*5.*px;vec3 K=vec3(.2126,.7152,.0722);float L=dot(c,K);vec3 pa=vec3(.925,.855,.70);pa*=.93+.13*ifb(P*.004)+.05*(iv(P*.6)-.5);pa*=1.-.34*smoothstep(.34,.8,length((u-.5)*vec2(.86,1.)));
+  float g=smoothstep(.16,.34,c.r-c.b)*smoothstep(.2,.45,c.r);float D=1.-smoothstep(.02,.72,L),ink=0.;ink=max(ink,(1.-il(P,.62,9.,.62*smoothstep(.22,.62,D)))*step(.22,D));ink=max(ink,(1.-il(P,-.75,8.,.66*smoothstep(.5,.85,D)))*step(.5,D));ink=max(ink,(1.-il(P,.05,6.,.8*smoothstep(.74,1.,D)))*step(.74,D));ink=max(ink*.86,smoothstep(.86,1.,D)*.9);ink*=1.-.85*g;
+  float e=max(ie(u+w,1.6),.75*ie(u-w*.7,2.6));ink=max(ink,e*(.8+.2*iv(P*.3)));vec3 gold=mix(vec3(.62,.36,.06),vec3(1.,.78,.3),smoothstep(.25,.95,L))*(.86+.28*iv(P*.22));vec3 o=mix(pa,gold,g*.92);return mix(o,vec3(.13,.085,.06),clamp(ink,0.,1.)*.93);}`;
+export const FILM = { step: 12, glsl: GLSL, capOn: '#9a5208', capOff: '#2a1a10', fine: true, sharp: 0, grain: 0.01, spp: 6, af: 'highpass=f=80,afftdn=nr=6:nf=-45', from: -0.6, ref: '', css: css() };
+export const LOOK = { bg: '#ffffff', sky: 'kloofendal_overcast_puresky', env: 0.2, exp: 1.6, con: 1.3, sat: 1.1, vignette: 0, bloom: 0, lens: 0, hand: 0.15, ao: 0.5, sun: { az: 160, el: 42, power: 4.2, color: '#ffffff', area: 8, at: [0, 1, 0], soft: 0.01 } };
+const M = {}; export const chalk = (v = '#d8d8d4') => (M[v] ??= new THREE.MeshStandardMaterial({ color: v, roughness: 1, metalness: 0, side: THREE.DoubleSide }));
+// strip scans down to plain tone, so that the pen has clean shapes to draw. keep(mesh) saves gold things
+export const plainly = (o, tone = '#d8d8d4', keep = () => false) => { o.traverse((m) => { if (m.isMesh && !keep(m) && [m.material].flat().every((x) => x.isMeshStandardMaterial)) { const s = [m.material].flat()[0]; m.material = s.alphaTest > 0 ? Object.assign(chalk(tone).clone(), { map: s.map, alphaMap: s.alphaMap, alphaTest: s.alphaTest, color: new THREE.Color(tone) }) : chalk(tone); } }); return o; };
+export const gold = () => (M.g ??= new THREE.MeshStandardMaterial({ color: '#ff9a10', emissive: '#c86a00', emissiveIntensity: 0.55, roughness: 0.6, side: THREE.DoubleSide }));
+export const man = async (g, { tone = '#e4e4e0', ...o } = {}) => { const m = await R.person(g, { who: 'man', head: 'bare', seed: 5, detail: 1, sash: '#333', ...o }); plainly(m.root, tone); return m; };
+export const land = (g, h = (x, z) => 0.05 * (R.fbm(x * 0.7, z * 0.7, 4) - 0.5) + S(6, 40, -z) * 5 * R.fbm(x * 0.07 + 3, z * 0.07, 4)) => { const e = new THREE.PlaneGeometry(160, 80, 300, 170).rotateX(-Math.PI / 2), p = e.attributes.position; for (let i = 0; i < p.count; i++) { p.setZ(i, p.getZ(i) - 32); p.setY(i, h(p.getX(i), p.getZ(i))); } e.computeVertexNormals(); const m = new THREE.Mesh(e, chalk('#f4f4f0')); m.receiveShadow = true; g.add(m); return h; };

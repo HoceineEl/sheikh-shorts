@@ -1,11 +1,15 @@
 ---
 name: sheikh-shorts
-description: Islamic videos only. Turns a Muslim scholar's own recorded voice into a vertical 3D film in one fixed look, the deep style - night, cold teal light, one gold light, his key word built as a real place - with word-by-word Arabic captions. Start from (1) a scholar's name or an Islamic topic, (2) an Islamic short given as a link or file, or (3) something partial - a hadith, an idea, a long lesson, a script, a film to fix or finish. Use for الشيخ عبد الرزاق البدر, سعيد الكملي, فريد الأنصاري, ابن عثيمين, ابن باز, عثمان الخميس, Islamic shorts or reels, or "make more of these". Not for any other kind of video.
+description: Islamic videos only. Turns a Muslim scholar's own recorded voice into a vertical 3D film with word-by-word Arabic captions, in one of seven styles - deep (the default: night, teal and one gold light, his key word built as a real place), daylight, silhouette, paper, miniature, ink, sand. Start from (1) a scholar's name or an Islamic topic, (2) an Islamic short given as a link or file, or (3) something partial - a hadith, an idea, a long lesson, a script, a film to fix, finish or redo in another style. Use for الشيخ عبد الرزاق البدر, سعيد الكملي, فريد الأنصاري, ابن عثيمين, ابن باز, عثمان الخميس, Islamic shorts or reels, or "make more of these". Not for any other kind of video.
 ---
 
 # Sheikh shorts
 
-A real recording in, a 1080x1920 film out. The voice stays the scholar's own. The picture is always the **deep style**: the one word he leans on becomes a real place at night, one man crosses it, and one gold light tells the meaning. Three.js only, free, on the user's Mac.
+A real recording in, a 1080x1920 film out. The voice stays the scholar's own. The picture takes the one word he leans on and builds it as a place; one man crosses it, and one light tells the meaning. Three.js only, free, on the user's Mac.
+
+## Style
+
+**Deep is the default.** Use it without asking. Use another when the user names one, describes one, or wants something different: daylight, silhouette, paper, miniature, ink or sand. What each is for, how to choose, and its rules: `references/styles.md`. The picture of all seven to show the user: `examples/styles.jpg`.
 
 ## Scope: Islamic videos only
 
@@ -23,7 +27,7 @@ A mixed clip: use only the Islamic passage when it stands alone. Unsure from the
 
 ## Set up
 
-Look for an existing project first (a folder holding `films/`, `engine/`, `render.mjs`) and reuse it: scans and transcripts are already there. If it has no `engine/x/look.js`, copy in the files it lacks from `template/engine/x/` and `template/tools/`. Otherwise:
+Look for an existing project first (a folder holding `films/`, `engine/`, `render.mjs`) and reuse it: scans and transcripts are already there. If it has no `engine/x/shadow.js`, copy in what it lacks from `template/engine/x/`, `template/films/` and `template/tools/`, and the newer `engine/real-main.js`, `engine/overlay.js` and `render.mjs` (older films render the same with them). Otherwise:
 
 ```bash
 sh ~/.claude/skills/sheikh-shorts/new-project.sh <folder>
@@ -69,10 +73,11 @@ Run `tools/status.sh` when there is a project: it names the next step of every f
 | An idea, a sentence or a script | Find where an approved scholar says it, show the passage found, pipeline. The voice is always a real recording |
 | A long lesson or video | `get.sh`, `passages.py`, propose the best 3 passages, make the first |
 | Sound already cut, or a transcript | Put the sound in through `get.sh <file>`; compare their text with the transcript |
-| A shot list or pictures | Keep their choices, in the deep style, and fill in the missing shots |
+| A shot list or pictures | Keep their choices and fill in the missing shots |
+| "The same film in another style" | `references/styles.md`, "Changing the style of a finished film" |
+| A style we do not have, or a reference to follow | `references/styles.md`, "A new style" |
 | A film file with no video | `tools/sheet.sh <id>`, fix, render |
 | A finished video to change | Sound only: edit `films/<id>.js`, then `tools/remix.sh <id>`. A few seconds of picture or caption: edit, sheet, `tools/patch.sh <id> a-b`. More: `make.sh` with the next version |
-| A film in the old daylight look to redo | Keep its voice, captions and checked texts; write a new film from step 3 below |
 
 ## Pipeline
 
@@ -80,13 +85,13 @@ Each step ends on its check.
 
 1. **Voice.** `source/<id>.json` exists, and every word under 0.7 confidence was settled by sense, the second pass or a published text. `references/voice.md`.
 2. **Truth.** Every verse, hadith and attribution was checked against a page you name in the report, and the forbidden seconds (narrator, «قال رسول الله ﷺ», «قالوا») are marked on the transcript as landscape only. `references/religious-care.md`.
-3. **World.** One line written down: the word, the place it becomes, the object that carries the meaning, and gold's one job. It differs from every world in the table of `references/deep-style.md`. Open two close films in `examples/deep/` (`.js` and `.jpg`) before writing.
+3. **World.** One line written down: the word, the place it becomes, the object that carries the meaning, and gold's one job. It differs from every world in the table of `references/deep-style.md`; read sections 1 to 3 there for every style, and the rest for deep. Another style: its section in `references/styles.md` as well. Open two close films before writing: `examples/deep/` for deep, `examples/films/` with `examples/stills/` for daylight.
 4. **Shot list.** Every phrase he says has one physical event in that world, on the second he says it. `references/filmmaking.md`.
-5. **Film file.** Copy `films/_start.js` to `films/<id>.js` and write the whole film before the first look. Engine: `references/engine.md`. Ready props: `references/props.md`, before building any. Read `references/mistakes.md` once in full: every row cost a render.
+5. **Film file.** Copy the style's starter (`films/_start.js` for deep, `films/_start-<style>.js` for the others) to `films/<id>.js` and write the whole film before the first look. Engine: `references/engine.md`. Ready props: `references/props.md`, before building any. Read `references/mistakes.md` once in full: every row cost a render.
 6. **Look.** `tools/sheet.sh <id> t,t,t`, open `stills/<id>.jpg`, run the list in `references/finish.md`, open every hand and foot close-up at full size, fix all in one go. Two to four rounds. Done when a sheet of the changed shots shows no fault.
 7. **Render.** `tools/make.sh <id> v1 2` in the background (5 to 10 minutes): mixes, renders, joins, checks. Write the next film meanwhile.
 8. **Final check.** Read the QA lines, open `stills/final-<id>.jpg`, look at frames around every sensitive line. `references/finish.md`.
-9. **Deliver.** Send the video as soon as it is ready, with its source link, the hadith reference and the exact words to listen to. Add its line to `references/catalogue.md`.
+9. **Deliver.** `bin/py tools/deliver.py <id>` (first time: `--to <the user's folder>`), then send that file as soon as it is ready, with its source link, the hadith reference and the exact words to listen to. Add its line to `references/catalogue.md`.
 
 Four films or more: `references/batch.md`.
 
@@ -101,10 +106,10 @@ They outrank a better picture.
 - **The heart,** when he means the organ, is the real one: `engine/x/heart.js`.
 - **Sound:** the voice plus quiet recorded nature and objects. No music. **Walking is silent**: footsteps sounded comic in 44 films.
 - **Captions:** what he said, correctly spelled. Quotes in «» are one unbroken piece of his speech.
-- **Versions:** a delivered video is never overwritten; the next one is `v2`.
+- **One title, one file.** The user gets each film named by its full title (the hook), never by id or version: `tools/deliver.py <id>`. When a new version, or the same film in another style, has passed its final check, that command replaces the old file and moves the older versions to the Trash. Before that check nothing is replaced. Two films from the same clip with the same title: keep the better one only.
 - **Publishing is the user's step.** Remind them once: permission from the channel, an ear check, and a scholar's opinion on animated figures. Give no ruling yourself.
 - **Honesty:** say what was not checked. You cannot hear; recognition and meters are not ears.
 
 ## Keep the skill alive
 
-After each batch: a new world goes into the table in `deep-style.md`, its film and final sheet into `examples/deep/`, a new mistake into `mistakes.md`, the film into `catalogue.md`. Copy new or improved `engine/`, `tools/` and `render.mjs` files back into `template/`, add any new scan to `tools/assets.sh`, and rebuild the prop list with `python3 ~/.claude/skills/sheikh-shorts/props.py`.
+After each batch: a new world goes into the table in `deep-style.md`, its film and final sheet into `examples/deep/` (first film of another style: `examples/<style>/`), what was learned about a style into its section of `styles.md`, a new mistake into `mistakes.md`, the film into `catalogue.md`. Copy new or improved `engine/`, `tools/` and `render.mjs` files back into `template/`, add any new scan to `tools/assets.sh`, and rebuild the prop list with `python3 ~/.claude/skills/sheikh-shorts/props.py`.

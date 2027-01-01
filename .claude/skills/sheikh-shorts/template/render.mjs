@@ -23,7 +23,7 @@ if (mode === 'meta') await open();
 else if (mode === 'sheet') {
   const p = await open(), files = [];
   if (!errors.size) { const dur = await p.evaluate(() => window.DUR); for (const t of arg === 'auto' ? [...Array(18)].map((_, i) => ((i + 0.6) * dur / 18).toFixed(2)) : arg.split(',')) { await p.evaluate(async (x) => { for (let i = 0; i < 2; i++) { window.seek(x); await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); } }, +t); const f = `${root}stills/_${id}-${t}.jpg`; await p.screenshot({ path: f, type: 'jpeg', quality: 85 }); files.push(f); }
-    if (files.length === 1) files.push(files[0]); const c = Math.min(6, files.length), w = 330, h = 587; execFileSync('ffmpeg', ['-v', 'error', '-y', ...files.flatMap((f) => ['-i', f]), '-filter_complex', `${files.map((_, i) => `[${i}]scale=${w}:${h}[v${i}]`).join(';')};${files.map((_, i) => `[v${i}]`).join('')}xstack=inputs=${files.length}:layout=${files.map((_, i) => `${(i % c) * w}_${Math.floor(i / c) * h}`).join('|')}:fill=black`, '-frames:v', '1', `${root}stills/${name}`]); files.forEach((f) => rmSync(f, { force: true })); }
+    if (files.length === 1) files.push(files[0]); const c = Math.min(6, files.length), w = 330, h = 587; execFileSync('ffmpeg', ['-v', 'error', '-y', ...files.flatMap((f) => ['-i', f]), '-filter_complex', `${files.map((_, i) => `[${i}]scale=${w}:${h}[v${i}]`).join(';')};${files.map((_, i) => `[v${i}]`).join('')}xstack=inputs=${files.length}:layout=${files.map((_, i) => `${(i % c) * w}_${Math.floor(i / c) * h}`).join('|')}:fill=black`, '-frames:v', '1', `${root}stills/${name}`]); process.env.FULL || files.forEach((f) => rmSync(f, { force: true })); }
 } else {
   const N = +(arg ?? 2), t0 = Date.now(); mkdirSync(`${root}out`, { recursive: true });
   const parts = await Promise.all([...Array(N)].map(async (_, k) => {
@@ -35,4 +35,4 @@ else if (mode === 'sheet') {
   }));
   writeFileSync(`${root}out/${id}.txt`, parts.map((f) => `file '${f}'`).join('\n')); execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', `${root}out/${id}.txt`, '-c', 'copy', `${root}out/silent-${id}.mp4`]); parts.forEach((f) => rmSync(f)); console.log(id, 'done', ((Date.now() - t0) / 1000).toFixed(0) + 's');
 }
-if (errors.size) { console.log('ERRORS\n' + [...errors].join('\n')); process.exitCode = 1; } await browser.close(); server.close();
+if (errors.size) { console.log('ERRORS\n' + [...errors].join('\n')); process.exitCode = 1; } await Promise.race([browser.close(), new Promise((r) => setTimeout(r, 8000))]); server.close(); process.exit();

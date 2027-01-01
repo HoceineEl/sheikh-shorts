@@ -76,4 +76,6 @@ Read once before writing a film, and again at the sheet. Each row was seen in a 
 | Black screen, the sheet stops at once | An error in `frame` at the very first moment, where `t` is just under the first time: clamp list indexes at 0 |
 | A render dies late on a curve position | Wrap with `((u % 1) + 1) % 1` |
 | A shot was edited after its last still | It is unchecked. Sheet it again |
+| The render says `done` and never ends | The browser did not close. Current `render.mjs` stops waiting after 8 s; kill an older one and run it again |
+| QA says `freeze_start` at the end card | The last camera settled early: keep a slow drift until `to` |
 | Three jobs at once slow all of them two to three times | Two renders at most, no sheet beside them |

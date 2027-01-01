@@ -9,8 +9,9 @@ Give `tools/sheet.sh` one time per shot, plus the moment just before each event.
 - [ ] The subject is above the caption and clear of the hook.
 - [ ] Every hand and foot opened at full size: left and right not swapped, thumb on the correct side, no finger through an object or another finger.
 - [ ] Feet on the ground, hands not inside bodies, nothing cutting through anything, no torn sleeve.
-- [ ] One world: every shot belongs to the same place, and gold means the same thing in all of them.
-- [ ] Dark, yet readable at phone size: about 70% black, and he stands out from what is behind him.
+- [ ] One world: every shot belongs to the same place, and the accent colour means the same thing in all of them.
+- [ ] The style is named from any one still, and he stands out from what is behind him at phone size. Deep: about 70% black, yet readable.
+- [ ] No hook or caption over something of its own brightness (sun, moon, white sky, white robe).
 - [ ] Every phrase has its own event, understood without the caption. Two neighbours do not look alike.
 - [ ] Nothing from `mistakes.md`.
 - [ ] Caption words, spelling and times agree with the transcript, and none is missing.
@@ -29,11 +30,13 @@ Good enough goes out: fix broken rules and visible faults, leave taste alone.
 3. **`words to check by reading`:** spelling variants (الصراط/السراط) are noise. A different word is either your mistake or an unsure one: correct it or list it for the user's ear.
 4. Open `stills/final-<id>.jpg` (24 frames). Then take frames from the **finished file** half a second around each sensitive line: `ffmpeg -ss <t> -i videos/<id>-v1.mp4 -frames:v 1 stills/check.jpg`. Previews miss cuts that come a few frames late; five films were re-made for this.
 
+**A second pair of eyes, for a batch or a first film in a style:** give a fresh agent only the final sheet, the transcript with times, `religious-care.md` and this page, without your reasons or history, and ask what is wrong. Fix what it finds that you can see too.
+
 A fault means a fix, a new version, and the same checks. A few seconds only: `tools/patch.sh <id> a-b`.
 
 ## Delivering
 
-Send the file, then say: speaker, source link, length, hadith reference and what page confirmed it, the exact words to listen to with their seconds, and anything cut from his talk. For the Desktop, `cp -c` copies cost no disk space.
+Run `tools/deliver.py <id>` and send the titled file, then say: speaker, source link, length, hadith reference and what page confirmed it, the exact words to listen to with their seconds, and anything cut from his talk. For the Desktop, `cp -c` copies cost no disk space.
 
 ## When something breaks
 
