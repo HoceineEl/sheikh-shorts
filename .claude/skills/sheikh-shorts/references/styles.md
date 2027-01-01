@@ -1,16 +1,16 @@
 # The styles
 
-Seven looks on one engine. **Deep is the default**: use it unless the user names another style, asks for a different feel, or asks for variety. `examples/styles.jpg` shows all seven side by side. Send it when the user wonders what there is.
+Seven looks on one engine. **Deep is the default**: use it unless the user names another style, asks for a different feel, or asks for variety. `examples/styles.jpg` shows all seven side by side, in frames from finished films. Send it when the user wonders what there is.
 
 | Style | In one look | Best for | Kit in `engine/x/` | Start from |
 |---|---|---|---|---|
-| **deep** (default) | Night, cold teal, one gold light; his word is a place | The heart, sins, death, trials, night worship | `look.js`, `deep.js`, `stone.js` | `_start.js` |
-| **day** | Real desert and villages in low sun | Hadith parables, stories with land, animals, water, farming | `day.js`, `a1.js` to `a10.js` | `_start-day.js` |
+| **deep** (default) | Night, cold teal, one gold light; his word is a place | The heart, sins, death, trials, night worship | `look.js`, `deep.js`, `stone.js`, `p-deep-a.js`, `p-deep-b.js` | `_start.js` |
+| **day** | Real desert and villages in low sun | Hadith parables, stories with land, animals, water, farming | `day.js`, `a1.js` to `a10.js`, `p-mixed.js` | `_start-day.js` |
 | **shadow** | Black shapes cut against one burning sky | Travel, old age, two men compared, short strong sayings | `shadow.js`, `p-shadow.js` | `_start-shadow.js` |
 | **paper** | A box of cut sheets with real shadows | Manners, daily life, lists, gentle lessons, younger viewers | `paper.js`, `p-paper.js` | `_start-paper.js` |
 | **mini** | A clay town on a wooden base, seen very close | Neighbours, markets, society, "imagine a village…" | `mini.js`, `p-mini.js` | `_start-mini.js` |
-| **ink** | Pen and hatching on parchment, gold leaf | Sayings of scholars, knowledge, books, history | `ink.js` | `_start-ink.js` |
-| **sand** | Sand poured on a lit glass table, blown from picture to picture | Time, dunya passing, stages of life, poems | `sand.js` | `_start-sand.js` |
+| **ink** | Pen and hatching on parchment, gold leaf | Sayings of scholars, knowledge, books, history | `ink.js`, `p-mixed.js` | `_start-ink.js` |
+| **sand** | Sand poured on a lit glass table, blown from picture to picture | Time, dunya passing, stages of life, poems | `sand.js`, `p-mixed.js` | `_start-sand.js` |
 
 ## Choosing
 
@@ -39,9 +39,12 @@ Keep the voice, captions, checked texts, forbidden seconds and the event on ever
 - `land` gives ground with stones, shrubs and hills; nothing bare near the lens. Dust or haze (`air`) in nearly every shot; fog under 0.01 for clear air.
 - `skyPower` 0.6 to 0.75, or the sky turns white and eats the hook.
 - Cloth: cream, sand, brown, olive, indigo, charcoal, white as `#e8e2d4`. fov 34 to 36 for people, 20 to 28 close.
+- From `p-mixed.js`: `rainCoins` (first drops darken the ground), `sprouts`, `cloudShade`, `clayBowl`.
 - The finished films in `examples/films/` (pictures in `examples/stills/`) are in this style; study two with a close subject. Props by need: `props.md`.
 
 ## shadow
+
+Finished films with their sheets: `examples/shadow/gharib.js`, `kamali5.js`. Open both pictures before the shot list.
 
 Kit `shadow.js` (sky, land, men, light) and `p-shadow.js` (flat cut-outs). Read the exports of both before building: most of what a hadith needs is there.
 
@@ -58,6 +61,8 @@ Kit `shadow.js` (sky, land, men, light) and `p-shadow.js` (flat cut-outs). Read 
 
 ## paper
 
+Finished films with their sheets: `examples/paper/taqwa.js`, `utrujja.js`. Open both pictures before the shot list.
+
 Kit `paper.js` (sheets, stage, light) and `p-paper.js` (the man, torn edges, things).
 
 - Everything is a `sheet`. Stage: `back`, `hill`, `disc`, `arch` (the front of the box), `mosque`, `house`, `palm`, `nightSky`, `yard`, `paperHouse`, `cloud`. Anything else: `sheet(g, [[x, y], …], colour)`, with `holes`; `lay` puts one on the ground, `popup` stands one up, `pop` lets one arrive with a small overshoot.
@@ -71,6 +76,8 @@ Kit `paper.js` (sheets, stage, light) and `p-paper.js` (the man, torn edges, thi
 - The stage is about 3 m wide: keep everything within 1.4 m of the centre. Captions over light sand need a darker lower edge: put the front sheet there.
 
 ## mini
+
+Finished films with their sheets: `examples/mini/turfa.js`, `sirat.js`. Open both pictures before the shot list.
 
 Kit `mini.js` (base, clay, houses, man, light) and `p-mini.js` (rounded pieces and things).
 
@@ -86,16 +93,31 @@ Kit `mini.js` (base, clay, houses, man, light) and `p-mini.js` (rounded pieces a
 
 ## ink
 
-- Any scene, drawn by a pen pass. Give it clean shapes: `plainly(group, tone)` strips scans to one tone; light tone = outline only, `#a8a8a4` and darker = hatched. `gold()` is the only colour.
+Finished films with their sheets: `examples/ink/fiqh.js` (a scene), `bauda.js` (plates). Open both pictures before the shot list.
+
+Kit `ink.js` (pen pass, man, land, gold) and `p-mixed.js` (functions marked `ink:`).
+
+- Any scene, drawn by a pen pass. Give it clean shapes: `plainly(group, tone)` strips scans to one tone. Light tone = outline only; `#a8a8a4` = hatched; soil and deep shade `#2c2c2a` to `#5c5c58`. `gold()` is the only colour, on one thing.
 - White sky, hard side light, `lens` 0. Cast shadows become hatching and hold things on the ground: keep `sun.area` small and sharp.
-- Thin trees, ropes, books, gates and old tools look best; large empty walls look unfinished, so give them beams, bricks or a door.
-- The drawing may grow: a line of houses, leaves, or gold fruit appearing one by one on his words.
+- Two ways to draw. **A scene** in depth: `inkHouse`, `inkDoor`, `bricks`, `lineBook`, `inkBook`, `reedPen`, `inkCloud`, `inkRain`, `inkTufts`, `cutEarth` with `inkRoots`. **A plate**, flat, like a page of natural history: `stroke` and `strokes` draw it line by line with no lights, `inkWing`, `inkGnat`, `inkWorld`, `inkBalance`. The plate suits small creatures, tools, comparisons and lines with nobody on screen.
+- The drawing grows with his words: `drawnBy` lets the pen build any object upwards, `strokes` one line after another.
+- Hands `#8e8e88`, sleeves `#62625c`: a white hand on a white page disappears.
+- Large empty walls and bare ground look unfinished: beams, bricks, a door, tufts.
 
 ## sand
 
-- A shadow scene poured in grains: build it with the same pieces (they come from `sand.js`). Each shot blows itself into place in its first 0.6 s, so the subject must be readable by then and the word falls after it. The first shot starts at `from`, not at -9, so the film opens with the sand moving.
-- The camera is locked or moves by centimetres: grains are fixed to the glass.
-- 4 to 8 pictures a film, each bold enough to be drawn by a hand. Bright things become bare glass: `spark`.
+Finished films with their sheets: `examples/sand/hamm.js`, `shabab.js`. Open both pictures before the shot list.
+
+A shadow scene poured in grains. Kit `sand.js` (the pieces of `shadow.js` come from it) and `p-mixed.js` (functions marked `sand:`).
+
+- Each shot blows itself into place in about 0.4 s: start the shot that much before its word, and the picture stands when the word falls. The first shot starts at `from`, not at -9, so the film opens with the sand moving.
+- **Flat shapes work best:** `cutShape`, `dot`, `bar`, `lines`. Ready pictures: `heap` (rises, is bitten away), `heartWell` (fills course by course), `sandTree`, `hourglass`, `balance`, `coinTower`, `footprint`, `feast`, `suitcase`, `car`, `sandHouse`, `sandChest`, `sandWell`, `sickBed`. Moves: `grainFlow`, `gust`.
+- One picture that changes carries a whole film: a man's outline rewritten from youth to old age, a scale whose pans turn into their opposites, a well that fills.
+- `stage` gives light, ground and the strip before the camera. Camera 8 to 10 m back, height 0.35 to 0.45, looking at 0.7 to 1.1; it is locked or moves by centimetres, because grains are fixed to the glass.
+- Black stands out only against light: nothing important below the horizon. A frame with a rope needs its full object (a well has its wall), or it reads as a gallows.
+- 4 to 13 pictures a film, each bold enough to be drawn by a hand. Bright things become bare glass: `spark`.
+- `gust` keeps its grains above the ground (`floor` 0.01). On bare glass, with no ground, give `floor: -9`, or the grains below zero pile into one dark line.
+- The end card stands on empty sky: a black object behind the scholar's name hides it. Move the text with `.end{box-sizing:border-box;padding-bottom:1180px}` added to `css`.
 - Sound: one soft sand or wind sweep at each change, -30 dB or lower.
 
 ## A new style

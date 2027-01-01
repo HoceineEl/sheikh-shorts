@@ -58,6 +58,10 @@ Read once before writing a film, and again at the sheet. Each row was seen in a 
 | Pieces lie there before the jar breaks | Hide them until the event; sheet the moment just before it |
 | Hand-made shape is black and flat | Its faces point inward: flip them |
 | A new model is modern, huge, carved or empty | One plain test sheet of each new prop before building shots |
+| Foreign titles on book spines | `book_encyclopedia_set_01` carries Latin text: build plain spines |
+| Stone blocks float in the mosque hall | `hall` in `a6.js` needs a `len` that is a multiple of 4 |
+| Marks on stars slide off them | The stars are at infinity: move the marks with the camera |
+| Burnt cloth still looks alight | Heat back to exactly 0 once the words move on |
 | A model folder holds no `.gltf` | side_table_01, Chandelier_02, Lantern_01, Ottoman_01, antique_estoc, bananas, ceramic_pot, croissant, medical_box, modular_electricity_poles, plastic_monobloc_chair_01 |
 
 ## Meaning
@@ -73,6 +77,7 @@ Read once before writing a film, and again at the sheet. Each row was seen in a 
 | Seen | Do |
 |---|---|
 | Mix fails, or the sound starts late | `from` earlier than the first word: -0.6 is safe |
+| A shot is a blank page, no error | Its `cam` array has 8 numbers: it is x, y, z, look x, y, z, fov, and a roll only if you mean it |
 | Black screen, the sheet stops at once | An error in `frame` at the very first moment, where `t` is just under the first time: clamp list indexes at 0 |
 | A render dies late on a curve position | Wrap with `((u % 1) + 1) % 1` |
 | A shot was edited after its last still | It is unchecked. Sheet it again |

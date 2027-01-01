@@ -25,6 +25,10 @@ Cut away at least 0.3 s **before** such a line: its caption fades in early. The 
 - An empty seat, a hand from the sky, a beam of light.
 - Cliff models on the skyline (`namaqualand_cliff_01/02`): a giant head and shoulders. Use `ridge()` from `a2.js`.
 - A sword with a straight guard seen upright: a cross. The one in `a5.js` is one-sided for this.
+- A green or gold-framed book reads as a mushaf. A scholar's book is plain brown or grey; nothing is ever set on, leaned on or spilled over an open book.
+- One bright object left alone on a line about Allah (a ring, a lamp, a star) reads as a symbol of Him. Clear it from the frame.
+- The mushaf is shown clean, dry and raised on its stand, never on the ground, in water, falling or tied to anything. In a wilder picture its light stands for it.
+- Footprints on a line about the Prophet ﷺ or a companion read as his own. Use the road itself.
 - Models with carved figures, crosses or flags. The ship's figurehead was cut out of the model shipped here.
 - A chest of dark stones on an empty plain stood for «طُرح في النار»; fire was not shown.
 
@@ -47,3 +51,5 @@ Ordinary, unnamed, invented, of the parable or of today. Men; children only far 
 - A clip's title may exaggerate; use only what he says.
 - Comedy lands on the everyday character, never on a scholar, worship or a sacred text.
 - Whether animating hadith is allowed is a question for a scholar the user trusts: remind them once, give no ruling.
+- A town that stands for the passing world has no dome and no minaret: when it crumbles or is weighed as worthless, a mosque must not be in it. Palaces, towers, shops, palms.
+- Men kneeling or gathered round a lit object in a mosque read as a ritual, whatever the object means. Put an open book on its stand in the middle of a study circle, and keep the symbol in shots of its own.

@@ -17,6 +17,17 @@ Find the one word he leans on and take it **literally as a place**. The whole fi
 | الدنيا كلها فندق | An endless corridor of numbered doors, a key handed back | the light of a room, lent to one guest, then the next | `funduq` |
 | إذا خرج من بيته | One door with a gale behind it, a lit road once the words are said | the covering he is given | `khuruj` |
 | ألبسته التاج | A crown above ground sown with iron jaws | the bait | `taj` |
+| إطلاق البصر | A night lane whose shutters open on a cold glare; he lowers his eyes | honey: the sweetness he is given | `ghadd` |
+| اليقين | A ledge on a sea cliff in a storm, one ring set in the rock | the iron ring that never moves | `yaqin` |
+| حرز | A round stone wall that builds itself, a stone for each time he says it | the seams between the stones | `hirz` |
+| همٌّ | A black quarry and one heavy stone | the reward, veins inside the stone | `masaib` |
+| المفلس | A dark market hall of scales that pays his chest out to the wronged | his deeds, as grains of light | `muflis` |
+| كالجسد الواحد | One net of knotted rope: cut one knot and all of it shivers | the ache every knot shares | `jasad` |
+| قلبٌ ساكن | A bowl of water shaken through a loud street, set down in a mosque, going still | the lamp mirrored in it | `qalb` |
+| حسن الظن بالله | A field at night before rain; hope with no seed is a man by bare ground | the seed corn | `zann` |
+| النجوم | A man lost in a black desert, walked home by the true stars | the one lamp of the camp | `najm` |
+| القرآن كالأكسجين | A man under water with a shrinking bubble of air | the light at the surface; the Book is seen only dry, on its stand | `oxygen` |
+| نارٌ في ثوب أخيك | A dark lane where the hem of a brother's sleeve has caught | danger: only the embers | `hariq` |
 
 Test a world before writing it:
 
@@ -70,6 +81,10 @@ The user looks at close-ups first: threads, creases, nails, rust, grain.
 - One or two macro shots a film, of the object doing what the words say.
 - Cloth near the lens: `cloth` with `fine: 3`, `woven` for patterns. Stone: `rock` with `block`, so edges are chipped.
 - Everything near the lens moves a little: flame, dust, hem, leaf.
+- Rope is `hemp`, never a smooth tube. Sleeves near the lens are `clothedHand`. Rock that is not a wall is `boulder` or `crag`; its photo is laid from three sides, or it smears.
+- A hand over his head hides behind it from straight behind: camera about 70 degrees to the side.
+- Small fast grains flicker into chains: slow them, scatter their start, `spp: 20`.
+- Smoke in a tall narrow column reads as a figure: keep it low or wide.
 
 ## 7. Props made for this style
 
@@ -83,6 +98,8 @@ The user looks at close-ups first: threads, creases, nails, rust, grain.
 | `night.js` | `slabs` (pieces of night that fall), `carried` (a lantern hanging from his hand), `shaftWall` (inside of a pit) |
 | `hotel.js` | `corridor`, `atrium`, `rooms` (`back: false` to see through an open door), `plate`, `roomKey` |
 | `snare.js` | `crown`, `traps` (iron jaws) |
+| `p-deep-a.js` | `blackStone`, `boulder`, `quarry`, `steps`, `press` (a weight on his back), `ankles`, `shutterWindow`, `honeyJar`, `honeyFall`, `balance`, `treasure`, `grains`, `ropeNet`, `burnable` cloth, `sparks`, `smoke`, `pour`, `airBubble` |
+| `p-deep-b.js` | `wetRock`, `crag`, `boulder`, `sea`, `breaker`, `foam`, `runoff`, `hemp`, `ironRing`, `beads`, `bastion` (a round wall laid stone by stone), `grasp` (his fist closes on a point), `kneel`, `clothedHand`, `quilt`, and the field, cart and water bowl of the later films |
 | `salah.js`, `heart.js`, `insert.js` | `jamaah` (a correct row of prayer), a real beating `heart`, `insert` (put shots into a finished list) |
 
 A swimming man with a lamp: `diver` in `examples/deep/bahr.js`. A sleeper and a climber: `layl.js`. A small home at night: `home` in `taj.js`. A tree and its ground built once and carried from shot to shot: `grove` in `waraq.js`.

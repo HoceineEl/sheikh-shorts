@@ -1,6 +1,6 @@
 # Films already made
 
-Do not repeat these clips. Films marked "deep style" are in `examples/deep/`; the others are in the daylight style, except the four marked "cartoon look" (`archive/cartoon/`). Words marked unsure were settled by recognition and sense, not by a person's ear.
+Do not repeat these clips. Films marked "deep style" are in `examples/deep/`; a name ending in a style (`dua-shadow`) was made in that style; the others are in the daylight style, except the four marked "cartoon look" (`archive/cartoon/`). Words marked unsure were settled by recognition and sense, not by a person's ear.
 
 | Film | Source | Hook | Texts checked (mostly through search results) | Unsure or to know |
 |---|---|---|---|---|
@@ -67,6 +67,30 @@ Do not repeat these clips. Films marked "deep style" are in `examples/deep/`; th
 | funduq | mgv4ucQ9BMI | بيتُك… أم غرفةٌ في فندق؟ |  | al-Ansari; deep style; dialect words written in standard spelling («ويتزوج», «ويجلس») |
 | khuruj | Gq7pVr-xuhI | قبل أن تخرج… قلها عند الباب | Abu Dawud 5095 | deep style; «رواه» heard «قواه» |
 | taj | PTnN_HqPllU | تاجٌ لمن يُضلّك اليوم… هل تحصّنت؟ | Ibn Hibban 6189 | deep style; uses 0 to 72 s; loud, echoing recording; «أضل», «يتعوذ», «الحظوة», «بغية» unsure, one word near 10 s not captioned |
+| dua-shadow | RmUeCOKvDRg | أفضل عبادة ما هي؟ |  |  |
+| fiqh-ink | Bd5Yn6rSiy8 | شابٌّ يطلب العلم؟ أبشر | agreed upon |  |
+| ghadd-deep | eA2Uu1gnJz0 | حلاوةُ الإيمان في قلبك |  | grading of the narration he quotes was not confirmed |
+| hidaya-shadow | 2sXtd1YU1jU | هدايتك… فضلُ مَن؟ |  |  |
+| hirz-deep | 5zdGQ3eIvt4 | تريد حرزًا ليومك كله؟ | agreed upon | prayer positions on screen |
+| istighfar-day | wxZ30Djn1_o | تطلب الرزق؟ |  |  |
+| masaib-deep | 9yk7QHcd53k | همٌّ أثقلك؟ |  |  |
+| shakwa-sand | d7UAJAEUZHY | لا تُفسد أجرك |  | speaker not known, end card unnamed |
+| turfa-mini | 4ki3iGAgYBU | دعا لصاحبه فغضبت زوجته! | Muslim |  |
+| yaqin-deep | iKP-4y94FaI | ما هو اليقين؟ |  | speaker not known, end card unnamed |
+| zawja-paper | FUqba29zWgQ | أشدُّ التحذير من ظلم الزوجة |  |  |
+
+## Made again in another style
+
+The styled film is the one the user keeps; the older daylight version is replaced.
+
+- shadow: dhiban, gharib, kamali5, mustaqbal, thiqa
+- paper: akla, taqwa, utrujja
+- mini: himar, safina, sirat
+- ink: bauda
+- sand: hamm, shabab, thamaniya, zawal
+- deep: hariq, jasad, muflis, najm, oxygen, qalb, zann
+
+On hold, still in daylight: sura, tayr, qanaa, bunyan, subul, dunya, zulm, sufun.
 
 ## Clips already fetched, no film yet
 
