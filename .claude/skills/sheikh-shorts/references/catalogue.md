@@ -1,6 +1,6 @@
 # Films already made
 
-Do not repeat these clips. Words marked unsure were settled by recognition and sense, not by a person's ear.
+Do not repeat these clips. Films marked "deep style" are in `examples/deep/`; the others have the older daylight look, except the four marked "cartoon look" (`archive/cartoon/`). Words marked unsure were settled by recognition and sense, not by a person's ear.
 
 | Film | Source | Hook | Texts checked (mostly through search results) | Unsure or to know |
 |---|---|---|---|---|
@@ -58,7 +58,18 @@ Do not repeat these clips. Words marked unsure were settled by recognition and s
 | zawal | KqrDXTvHrq0 | سرعة زوال الدنيا |  | cartoon look |
 | kamali-zuhd | isgIOV2_lho | هذا ليس هو الزهد! |  | cartoon look, film `zuhd` |
 | kamali-mustamli | tmKTWwpFbsw | مُسْتَمْلِي أبي عمرو! |  | cartoon look |
+| layl | 2FJ8KrtGs3o | قيامُ ليلةٍ بصلاتين؟ | hadith of Uthman on Isha and Fajr | deep style; «قيام» heard «خيام» |
+| sadr2 | Jax2oAi1UMY | ضاق صدرك بأمرٍ؟ |  | deep style; «المرء» heard «المرأة» |
+| daraj | oOLbUpChiLM | عاصٍ والدنيا تُفتح له؟ | Ahmad; al-An'am 44 | deep style |
+| bahr | Sdv1g49oMC4 | فتوى في دقيقة… هل صرتَ عالمًا؟ |  | deep style; saying attributed to ash-Shafi'i, not checked |
+| waraq | BGbV9DhNai8 | شوكةٌ تؤلمك… ماذا تُسقط عنك؟ | Bukhari 5648, Muslim 2571 | deep style; passages joined; «فحطت», «التكثير», «أجرى» heard differently |
+| fitan | nQkh1BeygxI | فتنٌ كالليل… كيف تنجو؟ | Muslim 118 | deep style; stops at «للمبادرة», the rest is unclear |
+| funduq | mgv4ucQ9BMI | بيتُك… أم غرفةٌ في فندق؟ |  | al-Ansari; deep style; dialect words written in standard spelling («ويتزوج», «ويجلس») |
+| khuruj | Gq7pVr-xuhI | قبل أن تخرج… قلها عند الباب | Abu Dawud 5095 | deep style; «رواه» heard «قواه» |
+| taj | PTnN_HqPllU | تاجٌ لمن يُضلّك اليوم… هل تحصّنت؟ | Ibn Hibban 6189 | deep style; uses 0 to 72 s; loud, echoing recording; «أضل», «يتعوذ», «الحظوة», «بغية» unsure, one word near 10 s not captioned |
 
 ## Clips already fetched, no film yet
 
-Hadith lessons: `060vDpZkECw` and `KQRtph1ulP0` (second lessons on tawba and the river), `BGbV9DhNai8` (a thorn wipes out sins), `nQkh1BeygxI` (trials like pieces of dark night), `gpkoEqHGWlg` (a gathering without dhikr), `padO6rcM47A` (rain on three lands again), `tH8wAB8f5O8` (stranger again).
+Hadith lessons: `060vDpZkECw` and `KQRtph1ulP0` (second lessons on tawba and the river), `gpkoEqHGWlg` (a gathering without dhikr), `padO6rcM47A` (rain on three lands again), `tH8wAB8f5O8` (stranger again).
+
+Farid al-Ansari, looked at and skipped: `wVm5j8BiCPw`, `rnFOFrXi60c`, `fvk2BiKUfN4` (mostly Moroccan dialect, the transcript is not reliable enough for captions).

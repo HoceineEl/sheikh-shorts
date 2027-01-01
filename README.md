@@ -2,6 +2,8 @@
 
 A Claude Code skill that turns a Muslim scholar's real recording into a cinematic 3D vertical video, with word-by-word Arabic captions.
 
+Every film has one look: night, cold teal light, a single gold light, and the scholar's key word built as a real place. The nine films in `examples/deep/` show it.
+
 **It is for Islamic videos only**: lessons, reminders and hadith parables. It is written to decline anything else.
 
 ## Three ways to use it

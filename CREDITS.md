@@ -8,6 +8,7 @@
 | `a4-fish.glb` (edited) | Khronos glTF sample assets | CC0 |
 | `a6-cow.json`, `a6-donkey.json` (edited) | Quaternius | CC0 |
 | `hand-left.glb`, `hand-right.glb` | [WebXR Input Profiles](https://github.com/immersive-web/webxr-input-profiles) | MIT |
+| `mh-hand-*.glb`, `mh-foot.json` (built from the base mesh) | [MakeHuman](https://github.com/makehumancommunity/makehuman) | Assets CC0 |
 | `waternormals.jpg` | [three.js](https://github.com/mrdoob/three.js) | MIT |
 | Amiri and Cairo fonts | [Amiri](https://github.com/aliftype/amiri), [Cairo](https://github.com/Gue3bara/Cairo) | SIL OFL 1.1 |
 

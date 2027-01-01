@@ -1,6 +1,8 @@
 # Ready props
 
-Look here before building anything. `import * as X from '../engine/x/a5.js'`, and take each prop from the file named. Full signatures: `props-list.md` (325 entries; grep it). To see a prop in use: `grep -l "x/a5" ~/.claude/skills/sheikh-shorts/examples/films/*.js`, then its still in `examples/stills/`.
+Look here before building anything. `import * as X from '../engine/x/a5.js'`, and take each prop from the file named. Full signatures: `props-list.md` (grep it). The props of the deep style itself are listed in `deep-style.md`; this page is everything else.
+
+To see a prop in use: `grep -l "x/a5" ~/.claude/skills/sheikh-shorts/examples/{deep,films}/*.js`. Films in `examples/films/` are in an **older daylight look**: take the prop and its placing, give it the light of `look.js`, and leave their skies, colours and camera.
 
 | Need | Where |
 |---|---|

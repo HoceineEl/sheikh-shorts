@@ -48,6 +48,6 @@
 - Recorded CC0 sounds in `sfx/`; more with `python3 tools/sounds.py <name> "<query>" <min s> <max s>`. Check the title of what came back: plain ambience queries return music and bells.
 - Ambience held under a scene -36 to -32 dB; an effect on its event -28 to -20.
 - One ambience and two or three effects a scene are enough. Room tone under indoor scenes avoids dead silence.
-- Water, fire, rain, wind, birds, cloth, page, door, coins and a clock all worked. `pop`, `plop`, `swish` and `snap` are synthetic, left from the cartoon films: use recordings.
+- Water, fire, rain, wind, birds, cloth, page, door, coins and a clock all worked. `pop`, `plop`, `swish` and `snap` are synthetic: use recordings.
 - Walking figures are silent. `mix.py` drops `steps`, `gravel` and `sand` if a film names them.
 - Changed only the sound of a finished film? `tools/remix.sh <id>`.

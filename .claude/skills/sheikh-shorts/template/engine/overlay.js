@@ -10,7 +10,7 @@ body{margin:0;background:#000;overflow:hidden}#f{position:relative;width:${W}px;
 .end{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:rgba(28,13,5,.62);color:#fff}.end b{font-weight:900;font-size:104px;line-height:1.4;max-width:900px;color:#ffce54}.end p{margin:34px 0 0;font-weight:800;font-size:58px}`;
 
 export async function overlay(film) {
-  document.head.append(Object.assign(document.createElement('style'), { textContent: CSS }));
+  document.head.append(Object.assign(document.createElement('style'), { textContent: CSS + (film.css ?? '') }));
   await Promise.all(['800 40px Cairo', '900 40px Cairo', '700 40px Amiri'].map((x) => document.fonts.load(x, 'سلام')));
   const root = document.createElement('div'); root.id = 'f'; document.body.append(root);
   const div = (c, h = '') => { const e = document.createElement('div'); e.className = c; e.innerHTML = h; root.append(e); return e; };

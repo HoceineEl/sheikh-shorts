@@ -10,7 +10,7 @@ export function tube(pts, rad, sides = 8, v0 = 0) {
   for (let i = 0; i < n; i++) for (let j = 0; j < sides; j++) { const a = i * (sides + 1) + j, b = a + sides + 1; I.push(a, b, a + 1, a + 1, b, b + 1); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); g.setIndex(I); return g;
 }
-function grow(seed, { len, r, depth, wander = 0.25, lift = 0.15, kids = [3, 5], angle = [0.5, 1.1], flat = 1, dir = UP, shrink = [0.5, 0.78], from = 0.35 }) {
+export function grow(seed, { len, r, depth, wander = 0.25, lift = 0.15, kids = [3, 5], angle = [0.5, 1.1], flat = 1, dir = UP, shrink = [0.5, 0.78], from = 0.35 }) {
   const q = rng(seed * 7919 + 31), geos = [], twigs = [], rv = () => V3(q() - 0.5, q() - 0.5, q() - 0.5);
   const go = (p, d, L, r0, k) => { const n = k === depth ? 7 : 5, pts = [p.clone()], ds = [d.clone()]; let x = p.clone(), v = d.clone(); for (let i = 1; i <= n; i++) { v.addScaledVector(rv(), wander).addScaledVector(UP, lift * (k < depth ? 1 : 0.3)).normalize(); x = x.clone().addScaledVector(v, L / n); x.y = p.y + (x.y - p.y) * (k < depth ? flat : 1); pts.push(x); ds.push(v.clone()); }
     const r1 = k === 0 ? r0 * 0.25 : r0 * 0.5; geos.push(tube(pts, [r0 * (k === depth ? 1.35 : 1), r0 * 0.86, r1], k === depth ? 14 : k > 1 ? 8 : 5, q() * 3)); if (k <= 1) twigs.push(...pts.slice(1).map((y, i) => ({ p: y, d: ds[i + 1], k, r: mix(r0, r1, (i + 1) / n) }))); if (!k) return;
